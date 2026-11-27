@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Custom LinkedIn Frame Generator | Free Profile Photo Tool</title>
+<meta name="description" content="Create a custom LinkedIn profile frame with your own text and colors. Preview your photo, adjust the crop, and download a high-resolution PNG in your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f3f1ee">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Custom LinkedIn Frame Generator">
+<meta property="og:description" content="Design a custom LinkedIn profile frame with your own text and colors, then download a high-resolution PNG.">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Custom LinkedIn Frame Generator">
+<meta name="twitter:description" content="Design a custom LinkedIn profile frame with your own text and colors, then download a high-resolution PNG.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Custom LinkedIn Frame Generator",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "description": "A browser-based tool for creating custom LinkedIn profile photo frames with personalized text and colors.",
+  "url": "https://example.com/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ee;--panel:#fff;--ink:#1d1b19;--mute:#6b665f;--line:#dcd8d2;--accent:#2f7b15;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171615;--panel:#222120;--ink:#f0ede8;--mute:#a09a92;--line:#3a3836;--accent:#5fae45}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lato,system-ui,sans-serif;line-height:1.5}
+main{width:min(1120px,100%);margin:0 auto;padding:clamp(16px,4vw,36px) clamp(12px,3vw,24px) 48px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,28px)}
+.page-header{margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+p.sub{max-width:65ch;margin:0;color:var(--mute)}
+.studio{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px)}
+.preview-panel{min-width:0;padding:clamp(12px,3vw,24px);display:flex;align-items:center;justify-content:center}
+.wrap{position:relative;width:100%;max-width:560px;aspect-ratio:1}
+canvas#c{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/20px 20px}
+canvas#c.round{border-radius:50%}
+.upload-control{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:144px;min-height:124px;padding:14px;border:1px solid rgba(29,27,25,.18);border-radius:16px;background:rgba(255,255,255,.94);color:#1d1b19;box-shadow:0 4px 18px rgba(0,0,0,.14);font:700 15px/1.3 Lato,system-ui,sans-serif;cursor:pointer}
+.upload-control svg{width:40px;height:40px}
+.wrap.has-photo .upload-control{top:12px;right:12px;left:auto;transform:none;min-width:44px;min-height:44px;padding:9px;border-radius:12px}
+.wrap.has-photo .upload-control svg{width:24px;height:24px}
+.wrap.has-photo .upload-label{display:none}
+.upload-control:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.controls{min-width:0;padding:clamp(16px,3vw,24px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.controls h2{font-size:20px;line-height:1.3;margin:0}
+button,select{font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%}
+label{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute)}
+label span{display:flex;justify-content:space-between}
+input[type=text]{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.colors label{gap:6px}
+input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+small{color:var(--mute)}
+.seo-content{grid-column:1/-1;max-width:78ch;margin:20px auto 0}
+.seo-content h2{font-size:clamp(21px,3vw,26px);line-height:1.25;margin:0 0 10px}
+.seo-content h3{font-size:18px;margin:22px 0 6px}
+.seo-content p{margin:0 0 12px;color:var(--mute)}
+@media(max-width:800px){.studio{grid-template-columns:minmax(0,1fr)}.preview-panel{padding:clamp(12px,4vw,24px)}.wrap{max-width:560px}.controls{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px}.controls h2,.controls .colors,.controls .chk,.controls .zoom-control,.controls .size-control,.controls .go,.controls small{grid-column:1/-1}}
+@media(max-width:480px){main{padding-top:16px;padding-bottom:32px}.page-header{margin-bottom:14px}.controls{padding:16px;grid-template-columns:minmax(0,1fr)}.controls>*{grid-column:1!important}.seo-content{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section>
+  <header class="page-header">
+    <h1>Custom LinkedIn Frame Generator</h1>
+    <p class="sub">Create a custom LinkedIn profile frame with your own text and colors. Preview the design on your photo, adjust the crop, and download a high-resolution PNG.</p>
+  </header>
+  <div class="studio">
+    <div class="preview-panel">
+      <div class="wrap" id="preview">
+        <canvas id="c" width="1000" height="1000" aria-label="Custom frame preview"></canvas>
+        <button class="upload-control" id="upload-trigger" type="button" aria-label="Upload a profile photo">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="5" y="9" width="38" height="31" rx="5" stroke="currentColor" stroke-width="3"/>
+            <circle cx="17" cy="20" r="3.5" fill="currentColor"/>
+            <path d="m9 35 10-10 6 6 5-5 9 9M24 28V15m-5 5 5-5 5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="upload-label">Upload your photo</span>
+        </button>
+        <input type="file" id="file" accept="image/*" class="visually-hidden" tabindex="-1">
+      </div>
+    </div>
+    <div class="controls" aria-label="Frame customization">
+      <h2>Customize your frame</h2>
+      <label>Frame text
+        <input type="text" id="frame-text" maxlength="24" value="#OPENTOWORK" aria-describedby="text-help">
+      </label>
+      <small id="text-help">Keep text short for the best fit.</small>
+      <div class="colors">
+        <label>Ring color
+          <input type="color" id="ring-color" value="#2f7b15">
+        </label>
+        <label>Text color
+          <input type="color" id="text-color" value="#ffffff">
+        </label>
+      </div>
+      <label class="chk"><input type="checkbox" id="round" checked> Show circular crop</label>
+      <label class="zoom-control"><span>Photo zoom <b id="vz"></b></span><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label class="size-control">Download size
+        <select id="size"><option value="400">400 × 400</option><option value="800" selected>800 × 800</option><option value="1600">1600 × 1600</option></select>
+      </label>
+      <button class="go" id="dl">Download PNG</button>
+    </div>
+  </div>
+</section>
+<section class="seo-content" aria-labelledby="about-heading">
+  <h2 id="about-heading">Make a LinkedIn profile frame that fits your brand</h2>
+  <p>Design a personalized profile photo frame for a hiring announcement, an Open to Work update, or your own campaign. Edit the curved frame text and set custom ring and lettering colors to create a look that feels like yours.</p>
+  <h3>How to create your custom frame</h3>
+  <p>Choose or drop in a photo, then drag the preview to position it and use the zoom control to adjust the crop. Customize the frame text and colors, choose a PNG size, and download your finished profile image.</p>
+  <h3>Your photo stays in your browser</h3>
+  <p>Photo editing and frame generation happen locally in your browser; your selected image is not uploaded to this website. This is an independent frame-making tool and is not affiliated with or endorsed by LinkedIn.</p>
+</section>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('c'),preview=document.getElementById('preview');
+var img=null,zoom=1,ox=0,oy=0;
+var T={text:'#OPENTOWORK',color:'#2f7b15',textColor:'#ffffff'};
+// Geometry measured from LinkedIn's frame, all in units of the circle radius R
+var G={inner:0.6734,mid:0.8203,base:0.8945,font:0.181,track:0.0165,center:121.2,
+       dx:-0.58997,dy:0.80743,p0:-0.1295,p1:0.2802};
+var el=function(i){return document.getElementById(i)};
+function photo(x,S){
+  if(!img){
+    var g=x.createLinearGradient(0,0,S,S);g.addColorStop(0,'#8e98a3');g.addColorStop(1,'#4d5661');
+    x.fillStyle=g;x.fillRect(0,0,S,S);return;
+  }
+  var sc=Math.max(S/img.width,S/img.height)*zoom,w=img.width*sc,h=img.height*sc;
+  var mx=(w-S)/2/S,my=(h-S)/2/S;
+  ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));
+  x.drawImage(img,(S-w)/2+ox*S,(S-h)/2+oy*S,w,h);
+}
+function frame(x,S){
+  var R=S/2,t=T;
+  var o=document.createElement('canvas');o.width=o.height=S;var q=o.getContext('2d');
+  q.fillStyle=t.color;q.beginPath();q.arc(R,R,R*1.004,0,Math.PI*2);q.arc(R,R,R*G.inner,0,Math.PI*2,true);q.fill('evenodd');
+  // one linear gradient fades both ends of the ring
+  var lg=q.createLinearGradient(R+G.dx*G.p0*R,R+G.dy*G.p0*R,R+G.dx*G.p1*R,R+G.dy*G.p1*R);
+  lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(0,0,0,1)');
+  q.globalCompositeOperation='destination-in';q.fillStyle=lg;q.fillRect(0,0,S,S);
+  x.drawImage(o,0,0);
+  // curved text
+  var fs=G.font*R,ls=G.track*R,rc=G.mid*R,rb=G.base*R;
+  x.font='700 '+fs+'px Lato,Arial,sans-serif';x.fillStyle=t.textColor;x.textAlign='left';x.textBaseline='alphabetic';
+  if('fontKerning' in x)x.fontKerning='none';
+  var ch=t.text.split(''),adv=ch.map(function(c){return x.measureText(c).width});
+  var total=adv.reduce(function(a,b){return a+b},0)+ls*(ch.length-1);
+  var th0=G.center*Math.PI/180+total/2/rc,cur=0;
+  ch.forEach(function(c,i){
+    var th=th0-(cur+adv[i]/2)/rc;
+    x.save();x.translate(R+rb*Math.cos(th),R+rb*Math.sin(th));x.rotate(th-Math.PI/2);x.fillText(c,-adv[i]/2,0);x.restore();
+    cur+=adv[i]+ls;
+  });
+}
+function draw(c,S){var x=c.getContext('2d');x.clearRect(0,0,S,S);photo(x,S);frame(x,S)}
+function render(){
+  zoom=parseFloat(el('zoom').value);el('vz').textContent=zoom.toFixed(2)+'×';
+  draw(cv,1000);
+}
+function load(f){
+  if(!f||!/^image\//.test(f.type))return;
+  var im=new Image();im.onload=function(){
+    img=im;ox=oy=0;el('zoom').value=1;
+    preview.classList.add('has-photo');
+    el('upload-trigger').setAttribute('aria-label','Change profile photo');
+    render();
+    URL.revokeObjectURL(im.src);
+  };
+  im.src=URL.createObjectURL(f);
+}
+var file=el('file');
+el('upload-trigger').onclick=function(){file.click()};
+file.onchange=function(){load(file.files[0])};
+preview.addEventListener('dragover',function(e){e.preventDefault()});
+preview.addEventListener('drop',function(e){e.preventDefault();load(e.dataTransfer.files[0])});
+el('zoom').addEventListener('input',render);
+el('round').onchange=function(){cv.classList.toggle('round',this.checked)};
+cv.classList.add('round');
+el('frame-text').addEventListener('input',function(){
+  T.text=this.value.trim()||' ';
+  render();
+});
+el('ring-color').addEventListener('input',function(){T.color=this.value;render()});
+el('text-color').addEventListener('input',function(){T.textColor=this.value;render()});
+var drag=null;
+cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,ox:ox,oy:oy};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',function(e){if(!drag)return;var w=cv.getBoundingClientRect().width;ox=drag.ox+(e.clientX-drag.x)/w;oy=drag.oy+(e.clientY-drag.y)/w;render()});
+cv.addEventListener('pointerup',function(){drag=null;cv.style.cursor='grab'});
+cv.addEventListener('wheel',function(e){e.preventDefault();var z=el('zoom');z.value=Math.max(1,Math.min(3,parseFloat(z.value)-e.deltaY*0.002));render()},{passive:false});
+el('dl').onclick=function(){
+  var S=parseInt(el('size').value,10),o=document.createElement('canvas');o.width=o.height=S;draw(o,S);
+  o.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='custom-linkedin-frame-profile-'+S+'.png';document.body.appendChild(a);a.click();a.remove()},'image/png');
+};
+render();
+if(document.fonts&&document.fonts.load){document.fonts.load('700 40px Lato').then(render)}
+})();
+</script>
+</body>
+</html>
