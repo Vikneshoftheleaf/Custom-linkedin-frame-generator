@@ -41,19 +41,26 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Lato,system-ui,sans-serif;line-height:1.5}
 main{width:min(1120px,100%);margin:0 auto;padding:clamp(16px,4vw,36px) clamp(12px,3vw,24px) 48px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,28px)}
-.page-header{margin-bottom:20px}
-h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
-p.sub{max-width:65ch;margin:0;color:var(--mute)}
+.navbar{width:min(1120px,100%);margin:0 auto;padding:18px clamp(16px,4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.nav-brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:15px;line-height:1;font-weight:700;text-decoration:none}
+.nav-mark{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.nav-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.nav-action:hover{background:var(--panel)}
+.nav-brand:focus-visible,.nav-action:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.page-header{margin-bottom:22px;text-align:center}
+.eyebrow{display:block;margin:0 0 8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.12;margin:0 0 10px;letter-spacing:-.035em}
+p.sub{max-width:66ch;margin:0 auto;color:var(--mute);font-size:16px;line-height:1.65}
 .studio{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px)}
 .preview-panel{min-width:0;padding:clamp(12px,3vw,24px);display:flex;align-items:center;justify-content:center}
 .wrap{position:relative;width:100%;max-width:560px;aspect-ratio:1}
 canvas#c{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/20px 20px}
 canvas#c.round{border-radius:50%}
-.upload-control{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:144px;min-height:124px;padding:14px;border:1px solid rgba(29,27,25,.18);border-radius:16px;background:rgba(255,255,255,.94);color:#1d1b19;box-shadow:0 4px 18px rgba(0,0,0,.14);font:700 15px/1.3 Lato,system-ui,sans-serif;cursor:pointer}
-.upload-control svg{width:40px;height:40px}
-.wrap.has-photo .upload-control{top:12px;right:12px;left:auto;transform:none;min-width:44px;min-height:44px;padding:9px;border-radius:12px}
-.wrap.has-photo .upload-control svg{width:24px;height:24px}
-.wrap.has-photo .upload-label{display:none}
+.upload-control{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;justify-content:center;width:clamp(76px,18vw,96px);height:clamp(76px,18vw,96px);padding:16px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.upload-control svg{width:100%;height:100%;flex:none}
+.upload-control:hover{background:var(--panel)}
+.wrap.has-photo .upload-control{top:12px;right:12px;left:auto;transform:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;border-radius:50%}
+.wrap.has-photo .upload-control svg{width:20px;height:20px}
 .upload-control:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .controls{min-width:0;padding:clamp(16px,3vw,24px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
 .controls h2{font-size:20px;line-height:1.3;margin:0}
@@ -67,37 +74,31 @@ input[type=text]{font:inherit;width:100%;padding:10px;border-radius:10px;border:
 input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 small{color:var(--mute)}
-.seo-content{grid-column:1/-1;max-width:78ch;margin:20px auto 0}
-.seo-content h2{font-size:clamp(21px,3vw,26px);line-height:1.25;margin:0 0 10px}
-.seo-content h3{font-size:18px;margin:22px 0 6px}
-.seo-content p{margin:0 0 12px;color:var(--mute)}
+.site-footer{padding:16px 12px 24px;border-top:1px solid var(--line);color:var(--mute);text-align:center;font-size:13px}
 @media(max-width:800px){.studio{grid-template-columns:minmax(0,1fr)}.preview-panel{padding:clamp(12px,4vw,24px)}.wrap{max-width:560px}.controls{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px}.controls h2,.controls .colors,.controls .chk,.controls .zoom-control,.controls .size-control,.controls .go,.controls small{grid-column:1/-1}}
-@media(max-width:480px){main{padding-top:16px;padding-bottom:32px}.page-header{margin-bottom:14px}.controls{padding:16px;grid-template-columns:minmax(0,1fr)}.controls>*{grid-column:1!important}.seo-content{margin-top:8px}}
+@media(max-width:480px){main{padding-top:16px;padding-bottom:24px}.page-header{margin-bottom:14px}.controls{padding:16px;grid-template-columns:minmax(0,1fr)}.controls>*{grid-column:1!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body id="top">
+<nav class="navbar" aria-label="Main navigation">
+  <a class="nav-brand" href="#top"><span class="nav-mark" aria-hidden="true"></span>Custom LinkedIn Frame</a>
+</nav>
 <main>
-<section>
+<section id="generator">
   <header class="page-header">
-    <h1>Custom LinkedIn Frame Generator</h1>
-    <p class="sub">Create a custom LinkedIn profile frame with your own text and colors. Preview the design on your photo, adjust the crop, and download a high-resolution PNG.</p>
   </header>
   <div class="studio">
     <div class="preview-panel">
       <div class="wrap" id="preview">
         <canvas id="c" width="1000" height="1000" aria-label="Custom frame preview"></canvas>
         <button class="upload-control" id="upload-trigger" type="button" aria-label="Upload a profile photo">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <rect x="5" y="9" width="38" height="31" rx="5" stroke="currentColor" stroke-width="3"/>
-            <circle cx="17" cy="20" r="3.5" fill="currentColor"/>
-            <path d="m9 35 10-10 6 6 5-5 9 9M24 28V15m-5 5 5-5 5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="upload-label">Upload your photo</span>
         </button>
-        <input type="file" id="file" accept="image/*" class="visually-hidden" tabindex="-1">
+        <input type="file" id="file" accept="image/*" hidden>
       </div>
     </div>
     <div class="controls" aria-label="Frame customization">
@@ -123,17 +124,11 @@ small{color:var(--mute)}
     </div>
   </div>
 </section>
-<section class="seo-content" aria-labelledby="about-heading">
-  <h2 id="about-heading">Make a LinkedIn profile frame that fits your brand</h2>
-  <p>Design a personalized profile photo frame for a hiring announcement, an Open to Work update, or your own campaign. Edit the curved frame text and set custom ring and lettering colors to create a look that feels like yours.</p>
-  <h3>How to create your custom frame</h3>
-  <p>Choose or drop in a photo, then drag the preview to position it and use the zoom control to adjust the crop. Customize the frame text and colors, choose a PNG size, and download your finished profile image.</p>
-  <h3>Your photo stays in your browser</h3>
-  <p>Photo editing and frame generation happen locally in your browser; your selected image is not uploaded to this website. This is an independent frame-making tool and is not affiliated with or endorsed by LinkedIn.</p>
-</section>
 </main>
+<footer class="site-footer">© <span id="year"></span> Custom LinkedIn Frame Generator</footer>
 <script>
 (function(){
+document.getElementById('year').textContent=new Date().getFullYear();
 var cv=document.getElementById('c'),preview=document.getElementById('preview');
 var img=null,zoom=1,ox=0,oy=0;
 var T={text:'#OPENTOWORK',color:'#2f7b15',textColor:'#ffffff'};
